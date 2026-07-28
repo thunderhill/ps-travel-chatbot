@@ -1,0 +1,41 @@
+# Helm values for prometheus-community/kube-prometheus-stack, scoped down for
+# a local kind cluster whose only job is observing ps-travel-chatbot running
+# on the host (uvicorn) — not monitoring the cluster itself.
+grafana:
+  service:
+    type: NodePort
+    nodePort: 30300
+  adminPassword: admin
+  # Cluster/node dashboards would be empty anyway (node-exporter and
+  # kube-state-metrics are disabled below) — this cluster only observes the
+  # app, so skip the default cluster dashboards to keep Grafana focused.
+  defaultDashboardsEnabled: false
+
+prometheus:
+  service:
+    type: NodePort
+    nodePort: 30090
+  prometheusSpec:
+    # The backend runs on the Windows host via uvicorn, not as a pod in this
+    # cluster — host.docker.internal is how a kind node (itself a Docker
+    # Desktop container) reaches back out to the host. Confirmed reachable:
+    # `docker exec observability-control-plane curl host.docker.internal:8000/health`.
+    additionalScrapeConfigs:
+      - job_name: ps-travel-chatbot
+        metrics_path: /metrics
+        scrape_interval: 5s
+        static_configs:
+          - targets: ["host.docker.internal:8000"]
+    retention: 6h
+    resources:
+      requests:
+        cpu: 100m
+        memory: 256Mi
+
+# Trim components not needed for a laptop-local demo cluster.
+alertmanager:
+  enabled: false
+nodeExporter:
+  enabled: false
+kubeStateMetrics:
+  enabled: false

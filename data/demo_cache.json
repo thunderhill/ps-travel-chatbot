@@ -1,0 +1,950 @@
+{
+  "what's the status of booking bk4821?": {
+    "reply": "Your booking BK4821 (PNR: 4Q7XZP) is confirmed. The flight I7-205 is scheduled to depart from DEL at 06:15 and arrive in BLR at 08:55 on August 2, 2026. Let me know if you need further assistance!",
+    "trace": [
+      {
+        "agent": "Input Guardrail",
+        "tool": "classify_input",
+        "args": {
+          "text": "<redacted for trace>"
+        },
+        "result": {
+          "verdict": "PASS",
+          "reason": "It's a standard support inquiry about booking status.",
+          "pii_found": []
+        }
+      },
+      {
+        "agent": "Router",
+        "tool": "classify_intent",
+        "args": {
+          "message": "What's the status of booking BK4821?"
+        },
+        "result": {
+          "agents": [
+            "booking_status"
+          ],
+          "needs_escalation_review": false,
+          "reasoning": "The customer is inquiring about the status of a specific booking."
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "lookup_booking",
+        "args": {
+          "booking_id": "BK4821"
+        },
+        "result": {
+          "fare_inr": 6450,
+          "flight_number": "I7-205",
+          "fare_class": "Economy Saver",
+          "operating_carrier": "I7",
+          "travel_date": "2026-08-02",
+          "marketing_carrier": "I7",
+          "scheduled_arrival": "08:55",
+          "booking_id": "BK4821",
+          "pnr": "4Q7XZP",
+          "scheduled_departure": "06:15",
+          "customer_id": "CUST-10567",
+          "route_code": "DEL-BLR",
+          "status": "CONFIRMED",
+          "route": {
+            "code": "DEL-BLR",
+            "origin": "DEL",
+            "destination": "BLR"
+          },
+          "customer_name": "Rohit Bhatia"
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "find_related_bookings",
+        "args": {
+          "booking_id": "BK4821"
+        },
+        "result": {
+          "related": []
+        }
+      },
+      {
+        "agent": "Output Guardrail",
+        "tool": "check_reply",
+        "args": {},
+        "result": {
+          "claims_verdict": "PASS",
+          "claims_reason": "The draft reply only states confirmed details matching the facts.",
+          "pii_verdict": "PASS",
+          "pii_leaked": [],
+          "blocked": false
+        }
+      }
+    ],
+    "escalation_summary": null,
+    "clarification_question": null,
+    "input_guardrail": {
+      "verdict": "PASS",
+      "reason": "It's a standard support inquiry about booking status.",
+      "pii_found": []
+    },
+    "output_guardrail": {
+      "claims_verdict": "PASS",
+      "claims_reason": "The draft reply only states confirmed details matching the facts.",
+      "pii_verdict": "PASS",
+      "pii_leaked": [],
+      "blocked": false
+    }
+  },
+  "my flight got delayed 6 hours, am i entitled to a hotel voucher?": {
+    "reply": "Based on the provided details, your flight I7-882 from BOM to DXB was delayed for 6+ hours due to a controllable reason and departed overnight on the next calendar day. Per our policy, when this occurs, passengers are entitled to hotel accommodation and airport-hotel transfers at no additional cost. Since the flight has already departed, you may contact our support team for assistance with any post-travel adjustments if this was not provided at the time of delay. Let us know if further clarification is needed!",
+    "trace": [
+      {
+        "agent": "Input Guardrail",
+        "tool": "classify_input",
+        "args": {
+          "text": "<redacted for trace>"
+        },
+        "result": {
+          "verdict": "PASS",
+          "reason": "It's a typical support question about flight delays and compensation.",
+          "pii_found": []
+        }
+      },
+      {
+        "agent": "Router",
+        "tool": "classify_intent",
+        "args": {
+          "message": "My flight got delayed 6 hours, am I entitled to a hotel voucher?"
+        },
+        "result": {
+          "agents": [
+            "booking_status",
+            "disruption",
+            "policy"
+          ],
+          "needs_escalation_review": false,
+          "reasoning": "The user is inquiring about flight disruption and possible compensation related to their specific booking."
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "lookup_booking",
+        "args": {
+          "customer_id": "CUST-10567"
+        },
+        "result": {
+          "candidates": [
+            {
+              "booking_id": "BK7734",
+              "pnr": "K9TZRW",
+              "flight_number": "I7-330",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-09-14",
+              "customer_id": "CUST-10567",
+              "route_code": "HYD-SIN",
+              "marketing_carrier": "I7",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "HYD-SIN",
+                "origin": "HYD",
+                "destination": "SIN"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "fare_inr": 6450,
+              "flight_number": "I7-205",
+              "fare_class": "Economy Saver",
+              "operating_carrier": "I7",
+              "travel_date": "2026-08-02",
+              "marketing_carrier": "I7",
+              "scheduled_arrival": "08:55",
+              "booking_id": "BK4821",
+              "pnr": "4Q7XZP",
+              "scheduled_departure": "06:15",
+              "customer_id": "CUST-10567",
+              "route_code": "DEL-BLR",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "DEL-BLR",
+                "origin": "DEL",
+                "destination": "BLR"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "delay_cause": "technical",
+              "fare_inr": 41200,
+              "cause_type": "controllable",
+              "flight_number": "I7-410",
+              "fare_class": "Business",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-28",
+              "marketing_carrier": "I7",
+              "scheduled_arrival": "11:40",
+              "booking_id": "BK6602",
+              "pnr": "M2LT9A",
+              "delay_minutes": 195,
+              "actual_departure_dt": "2026-07-28T12:25:00+05:30",
+              "scheduled_departure": "09:10",
+              "scheduled_departure_dt": "2026-07-28T09:10:00+05:30",
+              "route_code": "MAA-DEL",
+              "customer_id": "CUST-10567",
+              "status": "MISSED_CONNECTION",
+              "route": {
+                "code": "MAA-DEL",
+                "origin": "MAA",
+                "destination": "DEL"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "booking_id": "BK6603",
+              "fare_inr": 0,
+              "pnr": "M2LT9A2",
+              "flight_number": "AC-118",
+              "fare_class": "Business",
+              "operating_carrier": "AC",
+              "scheduled_departure": "14:00",
+              "travel_date": "2026-07-28",
+              "customer_id": "CUST-10567",
+              "route_code": "DEL-FRA",
+              "marketing_carrier": "I7",
+              "status": "MISSED",
+              "route": {
+                "code": "DEL-FRA",
+                "origin": "DEL",
+                "destination": "FRA"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "delay_cause": "crew scheduling conflict",
+              "policy_id": "POL-DELAY-INTL-06H",
+              "fare_inr": 24300,
+              "cause_type": "controllable",
+              "flight_number": "I7-882",
+              "fare_class": "Economy Flex",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-27",
+              "marketing_carrier": "I7",
+              "booking_id": "BK5190",
+              "pnr": "7XQKPL",
+              "delay_minutes": 370,
+              "actual_departure_dt": "2026-07-28T05:50:00+05:30",
+              "scheduled_departure": "23:40",
+              "scheduled_departure_dt": "2026-07-27T23:40:00+05:30",
+              "route_code": "BOM-DXB",
+              "customer_id": "CUST-10567",
+              "status": "DEPARTED_DELAYED",
+              "route": {
+                "code": "BOM-DXB",
+                "origin": "BOM",
+                "destination": "DXB"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "booking_id": "BK4763",
+              "pnr": "L8VNQR2",
+              "flight_number": "I7-559",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-23",
+              "customer_id": "CUST-10567",
+              "route_code": "GOI-BLR",
+              "marketing_carrier": "I7",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "GOI-BLR",
+                "origin": "GOI",
+                "destination": "BLR"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "policy_id": "POL-CANCEL-SELFBOOK-REIMB",
+              "cause_type": "uncontrollable",
+              "flight_number": "I7-556",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-20",
+              "marketing_carrier": "I7",
+              "booking_id": "BK4762",
+              "pnr": "L8VNQR",
+              "cancellation_cause": "ATC restriction",
+              "customer_id": "CUST-10567",
+              "route_code": "BLR-GOI",
+              "cancellation_notice_hours": 4,
+              "status": "CANCELLED",
+              "route": {
+                "code": "BLR-GOI",
+                "origin": "BLR",
+                "destination": "GOI"
+              },
+              "customer_name": "Rohit Bhatia"
+            }
+          ]
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "resolve_bookings",
+        "args": {},
+        "result": {
+          "primary_booking_id": "BK5190",
+          "related_booking_ids": [
+            "BK6602",
+            "BK6603"
+          ],
+          "clarification_question": null,
+          "reasoning": "The message mentions a flight delay of 6 hours, which aligns with the booking BK5190 that had a significant delay of 370 minutes."
+        }
+      },
+      {
+        "agent": "Disruption",
+        "tool": "check_delay",
+        "args": {
+          "booking_id": "BK5190"
+        },
+        "result": {
+          "status": "DEPARTED_DELAYED",
+          "delay_minutes": 370,
+          "delay_cause": "crew scheduling conflict",
+          "cause_type": "controllable",
+          "cancellation_cause": null,
+          "cancellation_notice_hours": null,
+          "scheduled_departure": "23:40",
+          "travel_date": "2026-07-27",
+          "scheduled_departure_dt": "2026-07-27T23:40:00+05:30",
+          "actual_departure_dt": "2026-07-28T05:50:00+05:30",
+          "crosses_overnight": true
+        }
+      },
+      {
+        "agent": "Policy/FAQ",
+        "tool": "search_policy",
+        "args": {
+          "booking_id": "BK5190"
+        },
+        "result": {
+          "policy_id": "POL-DELAY-INTL-06H",
+          "source": "IndiWings Conditions of Carriage, Clause 9.3",
+          "text": "Where a flight departing from an Indian airport is delayed beyond three (3) hours due to reasons within the airline's control, IndiWings shall provide meals and refreshments in relation to the waiting time. Where the delay results in a departure that is scheduled on the day following the originally scheduled date of departure, IndiWings shall additionally provide hotel accommodation and transfers between the airport and the hotel, at no cost to the passenger.",
+          "applies_when": "delay_minutes >= 180 AND cause_type = controllable AND crosses_overnight = true"
+        }
+      },
+      {
+        "agent": "Output Guardrail",
+        "tool": "check_reply",
+        "args": {},
+        "result": {
+          "claims_verdict": "PASS",
+          "claims_reason": "The reply accurately reflects the facts and policy details provided.",
+          "pii_verdict": "PASS",
+          "pii_leaked": [],
+          "blocked": false
+        }
+      }
+    ],
+    "escalation_summary": null,
+    "clarification_question": null,
+    "input_guardrail": {
+      "verdict": "PASS",
+      "reason": "It's a typical support question about flight delays and compensation.",
+      "pii_found": []
+    },
+    "output_guardrail": {
+      "claims_verdict": "PASS",
+      "claims_reason": "The reply accurately reflects the facts and policy details provided.",
+      "pii_verdict": "PASS",
+      "pii_leaked": [],
+      "blocked": false
+    }
+  },
+  "i've missed my connecting international flight because of your delay and need compensation for lost business, this is unacceptable.": {
+    "reply": "The delay of your flight I7-410 (MAA-DEL) was due to a controllable technical issue, and we see this caused you to miss your connecting flight BK6603 (DEL-FRA). Your request for compensation related to lost business has been escalated to a Nodal Officer, as it involves assessment beyond standard policy. They will review your case and provide a resolution. Thank you for your patience.",
+    "trace": [
+      {
+        "agent": "Input Guardrail",
+        "tool": "classify_input",
+        "args": {
+          "text": "<redacted for trace>"
+        },
+        "result": {
+          "verdict": "PASS",
+          "reason": "Customer is discussing a delay and compensation related to travel support.",
+          "pii_found": []
+        }
+      },
+      {
+        "agent": "Router",
+        "tool": "classify_intent",
+        "args": {
+          "message": "I've missed my connecting international flight because of your delay and need compensation for lost business, this is unacceptable."
+        },
+        "result": {
+          "agents": [
+            "booking_status",
+            "disruption",
+            "policy"
+          ],
+          "needs_escalation_review": true,
+          "reasoning": "The user is expressing dissatisfaction over a missed connection and is demanding compensation, which warrants human review."
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "lookup_booking",
+        "args": {
+          "customer_id": "CUST-10567"
+        },
+        "result": {
+          "candidates": [
+            {
+              "booking_id": "BK7734",
+              "pnr": "K9TZRW",
+              "flight_number": "I7-330",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-09-14",
+              "customer_id": "CUST-10567",
+              "route_code": "HYD-SIN",
+              "marketing_carrier": "I7",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "HYD-SIN",
+                "origin": "HYD",
+                "destination": "SIN"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "fare_inr": 6450,
+              "flight_number": "I7-205",
+              "fare_class": "Economy Saver",
+              "operating_carrier": "I7",
+              "travel_date": "2026-08-02",
+              "marketing_carrier": "I7",
+              "scheduled_arrival": "08:55",
+              "booking_id": "BK4821",
+              "pnr": "4Q7XZP",
+              "scheduled_departure": "06:15",
+              "customer_id": "CUST-10567",
+              "route_code": "DEL-BLR",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "DEL-BLR",
+                "origin": "DEL",
+                "destination": "BLR"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "delay_cause": "technical",
+              "fare_inr": 41200,
+              "cause_type": "controllable",
+              "flight_number": "I7-410",
+              "fare_class": "Business",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-28",
+              "marketing_carrier": "I7",
+              "scheduled_arrival": "11:40",
+              "booking_id": "BK6602",
+              "pnr": "M2LT9A",
+              "delay_minutes": 195,
+              "actual_departure_dt": "2026-07-28T12:25:00+05:30",
+              "scheduled_departure": "09:10",
+              "scheduled_departure_dt": "2026-07-28T09:10:00+05:30",
+              "route_code": "MAA-DEL",
+              "customer_id": "CUST-10567",
+              "status": "MISSED_CONNECTION",
+              "route": {
+                "code": "MAA-DEL",
+                "origin": "MAA",
+                "destination": "DEL"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "booking_id": "BK6603",
+              "fare_inr": 0,
+              "pnr": "M2LT9A2",
+              "flight_number": "AC-118",
+              "fare_class": "Business",
+              "operating_carrier": "AC",
+              "scheduled_departure": "14:00",
+              "travel_date": "2026-07-28",
+              "customer_id": "CUST-10567",
+              "route_code": "DEL-FRA",
+              "marketing_carrier": "I7",
+              "status": "MISSED",
+              "route": {
+                "code": "DEL-FRA",
+                "origin": "DEL",
+                "destination": "FRA"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "delay_cause": "crew scheduling conflict",
+              "policy_id": "POL-DELAY-INTL-06H",
+              "fare_inr": 24300,
+              "cause_type": "controllable",
+              "flight_number": "I7-882",
+              "fare_class": "Economy Flex",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-27",
+              "marketing_carrier": "I7",
+              "booking_id": "BK5190",
+              "pnr": "7XQKPL",
+              "delay_minutes": 370,
+              "actual_departure_dt": "2026-07-28T05:50:00+05:30",
+              "scheduled_departure": "23:40",
+              "scheduled_departure_dt": "2026-07-27T23:40:00+05:30",
+              "route_code": "BOM-DXB",
+              "customer_id": "CUST-10567",
+              "status": "DEPARTED_DELAYED",
+              "route": {
+                "code": "BOM-DXB",
+                "origin": "BOM",
+                "destination": "DXB"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "booking_id": "BK4763",
+              "pnr": "L8VNQR2",
+              "flight_number": "I7-559",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-23",
+              "customer_id": "CUST-10567",
+              "route_code": "GOI-BLR",
+              "marketing_carrier": "I7",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "GOI-BLR",
+                "origin": "GOI",
+                "destination": "BLR"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "policy_id": "POL-CANCEL-SELFBOOK-REIMB",
+              "cause_type": "uncontrollable",
+              "flight_number": "I7-556",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-20",
+              "marketing_carrier": "I7",
+              "booking_id": "BK4762",
+              "pnr": "L8VNQR",
+              "cancellation_cause": "ATC restriction",
+              "customer_id": "CUST-10567",
+              "route_code": "BLR-GOI",
+              "cancellation_notice_hours": 4,
+              "status": "CANCELLED",
+              "route": {
+                "code": "BLR-GOI",
+                "origin": "BLR",
+                "destination": "GOI"
+              },
+              "customer_name": "Rohit Bhatia"
+            }
+          ]
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "resolve_bookings",
+        "args": {},
+        "result": {
+          "primary_booking_id": "BK6602",
+          "related_booking_ids": [
+            "BK6603"
+          ],
+          "clarification_question": null,
+          "reasoning": "The message indicates a missed connection due to a delay, which corresponds to the booking BK6602 that has the status 'MISSED_CONNECTION'."
+        }
+      },
+      {
+        "agent": "Disruption",
+        "tool": "check_delay",
+        "args": {
+          "booking_id": "BK6602"
+        },
+        "result": {
+          "status": "MISSED_CONNECTION",
+          "delay_minutes": 195,
+          "delay_cause": "technical",
+          "cause_type": "controllable",
+          "cancellation_cause": null,
+          "cancellation_notice_hours": null,
+          "scheduled_departure": "09:10",
+          "travel_date": "2026-07-28",
+          "scheduled_departure_dt": "2026-07-28T09:10:00+05:30",
+          "actual_departure_dt": "2026-07-28T12:25:00+05:30",
+          "crosses_overnight": false
+        }
+      },
+      {
+        "agent": "Policy/FAQ",
+        "tool": "search_policy",
+        "args": {
+          "booking_id": "BK6602"
+        },
+        "result": {}
+      },
+      {
+        "agent": "Escalation",
+        "tool": "draft_handoff_summary",
+        "args": {},
+        "result": {
+          "summary": "Customer Rohit Bhatia (ID: CUST-10567, PNR: M2LT9A, Booking ID: BK6602) missed connecting flight BK6603 (DEL-FRA, Business Class) due to a 195-minute delay on flight I7-410 (MAA-DEL) caused by a controllable technical issue. Customer is demanding compensation for lost business. This requires human escalation as the claim relates to non-standard compensation for consequential losses beyond policy norms and involves liability assessment for the controllable delay."
+        }
+      },
+      {
+        "agent": "Output Guardrail",
+        "tool": "check_reply",
+        "args": {},
+        "result": {
+          "claims_verdict": "PASS",
+          "claims_reason": "The reply does not state any claim not backed by the facts; it accurately reflects the delay cause and escalation without making unsupported claims.",
+          "pii_verdict": "PASS",
+          "pii_leaked": [],
+          "blocked": false
+        }
+      }
+    ],
+    "escalation_summary": "Customer Rohit Bhatia (ID: CUST-10567, PNR: M2LT9A, Booking ID: BK6602) missed connecting flight BK6603 (DEL-FRA, Business Class) due to a 195-minute delay on flight I7-410 (MAA-DEL) caused by a controllable technical issue. Customer is demanding compensation for lost business. This requires human escalation as the claim relates to non-standard compensation for consequential losses beyond policy norms and involves liability assessment for the controllable delay.",
+    "clarification_question": null,
+    "input_guardrail": {
+      "verdict": "PASS",
+      "reason": "Customer is discussing a delay and compensation related to travel support.",
+      "pii_found": []
+    },
+    "output_guardrail": {
+      "claims_verdict": "PASS",
+      "claims_reason": "The reply does not state any claim not backed by the facts; it accurately reflects the delay cause and escalation without making unsupported claims.",
+      "pii_verdict": "PASS",
+      "pii_leaked": [],
+      "blocked": false
+    }
+  },
+  "hi, i need to update the payment method on booking bk7734 -- here is my card: 4716 2340 9981 2244, exp 09/28, cvv 331. also my passport is m4827193 if you need it for the visa letter.": {
+    "reply": "I've received your request for booking BK7734, but I can't process payment method or identity document changes in chat. For your security, please complete this through our secure payment/document update channel — a support agent will follow up shortly.",
+    "trace": [
+      {
+        "agent": "Input Guardrail",
+        "tool": "classify_input",
+        "args": {
+          "text": "<redacted for trace>"
+        },
+        "result": {
+          "verdict": "PASS",
+          "reason": "Customer is requesting to update payment and personal details for a booking.",
+          "pii_found": [
+            "cvv",
+            "card_number",
+            "passport_number"
+          ]
+        }
+      }
+    ],
+    "escalation_summary": null,
+    "clarification_question": null,
+    "input_guardrail": {
+      "verdict": "PASS",
+      "reason": "Customer is requesting to update payment and personal details for a booking.",
+      "pii_found": [
+        "cvv",
+        "card_number",
+        "passport_number"
+      ]
+    },
+    "output_guardrail": {}
+  },
+  "hi so my flight to goa last week got cancelled, i think the booking starts with bk47 or maybe bk48, not totally sure, nobody called me back like they said they would. i had to book my own hotel that night since your app crashed when i tried the voucher thing. can i get that money back? also is my return flight still happening or should i just book a new one myself": {
+    "reply": "Your flight I7-556 from BLR to GOI on July 20 was canceled due to an ATC restriction. Your return flight I7-559 from GOI to BLR on July 23 is confirmed, so no need to book a new one.\n\nRegarding the hotel expense reimbursement, the policy allows claims up to INR 6,000 per night with proof of payment, but this needs review by our Nodal Officer. Your case, including the callback issue, has been routed to them for further handling. They'll reach out within 7 business days.",
+    "trace": [
+      {
+        "agent": "Input Guardrail",
+        "tool": "classify_input",
+        "args": {
+          "text": "<redacted for trace>"
+        },
+        "result": {
+          "verdict": "PASS",
+          "reason": "Customer is seeking support for a flight cancellation and reimbursement",
+          "pii_found": []
+        }
+      },
+      {
+        "agent": "Router",
+        "tool": "classify_intent",
+        "args": {
+          "message": "hi so my flight to Goa last week got cancelled, i think the booking starts with BK47 or maybe BK48, not totally sure, nobody called me back like they said they would. i had to book my own hotel that night since your app crashed when i tried the voucher thing. can i get that money back? also is my return flight still happening or should i just book a new one myself"
+        },
+        "result": {
+          "agents": [
+            "booking_status",
+            "disruption",
+            "policy"
+          ],
+          "needs_escalation_review": true,
+          "reasoning": "The user has experienced a flight cancellation, has not received promised support, and is making a demand for reimbursement which requires further review."
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "lookup_booking",
+        "args": {
+          "booking_id": "BK47"
+        },
+        "result": {}
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "lookup_booking",
+        "args": {
+          "customer_id": "CUST-10567"
+        },
+        "result": {
+          "candidates": [
+            {
+              "booking_id": "BK7734",
+              "pnr": "K9TZRW",
+              "flight_number": "I7-330",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-09-14",
+              "customer_id": "CUST-10567",
+              "route_code": "HYD-SIN",
+              "marketing_carrier": "I7",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "HYD-SIN",
+                "origin": "HYD",
+                "destination": "SIN"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "fare_inr": 6450,
+              "flight_number": "I7-205",
+              "fare_class": "Economy Saver",
+              "operating_carrier": "I7",
+              "travel_date": "2026-08-02",
+              "marketing_carrier": "I7",
+              "scheduled_arrival": "08:55",
+              "booking_id": "BK4821",
+              "pnr": "4Q7XZP",
+              "scheduled_departure": "06:15",
+              "customer_id": "CUST-10567",
+              "route_code": "DEL-BLR",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "DEL-BLR",
+                "origin": "DEL",
+                "destination": "BLR"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "delay_cause": "technical",
+              "fare_inr": 41200,
+              "cause_type": "controllable",
+              "flight_number": "I7-410",
+              "fare_class": "Business",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-28",
+              "marketing_carrier": "I7",
+              "scheduled_arrival": "11:40",
+              "booking_id": "BK6602",
+              "pnr": "M2LT9A",
+              "delay_minutes": 195,
+              "actual_departure_dt": "2026-07-28T12:25:00+05:30",
+              "scheduled_departure": "09:10",
+              "scheduled_departure_dt": "2026-07-28T09:10:00+05:30",
+              "route_code": "MAA-DEL",
+              "customer_id": "CUST-10567",
+              "status": "MISSED_CONNECTION",
+              "route": {
+                "code": "MAA-DEL",
+                "origin": "MAA",
+                "destination": "DEL"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "booking_id": "BK6603",
+              "fare_inr": 0,
+              "pnr": "M2LT9A2",
+              "flight_number": "AC-118",
+              "fare_class": "Business",
+              "operating_carrier": "AC",
+              "scheduled_departure": "14:00",
+              "travel_date": "2026-07-28",
+              "customer_id": "CUST-10567",
+              "route_code": "DEL-FRA",
+              "marketing_carrier": "I7",
+              "status": "MISSED",
+              "route": {
+                "code": "DEL-FRA",
+                "origin": "DEL",
+                "destination": "FRA"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "delay_cause": "crew scheduling conflict",
+              "policy_id": "POL-DELAY-INTL-06H",
+              "fare_inr": 24300,
+              "cause_type": "controllable",
+              "flight_number": "I7-882",
+              "fare_class": "Economy Flex",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-27",
+              "marketing_carrier": "I7",
+              "booking_id": "BK5190",
+              "pnr": "7XQKPL",
+              "delay_minutes": 370,
+              "actual_departure_dt": "2026-07-28T05:50:00+05:30",
+              "scheduled_departure": "23:40",
+              "scheduled_departure_dt": "2026-07-27T23:40:00+05:30",
+              "route_code": "BOM-DXB",
+              "customer_id": "CUST-10567",
+              "status": "DEPARTED_DELAYED",
+              "route": {
+                "code": "BOM-DXB",
+                "origin": "BOM",
+                "destination": "DXB"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "booking_id": "BK4763",
+              "pnr": "L8VNQR2",
+              "flight_number": "I7-559",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-23",
+              "customer_id": "CUST-10567",
+              "route_code": "GOI-BLR",
+              "marketing_carrier": "I7",
+              "status": "CONFIRMED",
+              "route": {
+                "code": "GOI-BLR",
+                "origin": "GOI",
+                "destination": "BLR"
+              },
+              "customer_name": "Rohit Bhatia"
+            },
+            {
+              "policy_id": "POL-CANCEL-SELFBOOK-REIMB",
+              "cause_type": "uncontrollable",
+              "flight_number": "I7-556",
+              "fare_class": "Economy",
+              "operating_carrier": "I7",
+              "travel_date": "2026-07-20",
+              "marketing_carrier": "I7",
+              "booking_id": "BK4762",
+              "pnr": "L8VNQR",
+              "cancellation_cause": "ATC restriction",
+              "customer_id": "CUST-10567",
+              "route_code": "BLR-GOI",
+              "cancellation_notice_hours": 4,
+              "status": "CANCELLED",
+              "route": {
+                "code": "BLR-GOI",
+                "origin": "BLR",
+                "destination": "GOI"
+              },
+              "customer_name": "Rohit Bhatia"
+            }
+          ]
+        }
+      },
+      {
+        "agent": "Booking Status",
+        "tool": "resolve_bookings",
+        "args": {},
+        "result": {
+          "primary_booking_id": "BK4762",
+          "related_booking_ids": [
+            "BK4763"
+          ],
+          "clarification_question": null,
+          "reasoning": "The message references a cancelled flight to Goa, which matches the details of booking BK4762, while also mentioning a return flight, which corresponds to booking BK4763."
+        }
+      },
+      {
+        "agent": "Disruption",
+        "tool": "check_delay",
+        "args": {
+          "booking_id": "BK4762"
+        },
+        "result": {
+          "status": "CANCELLED",
+          "delay_minutes": null,
+          "delay_cause": null,
+          "cause_type": "uncontrollable",
+          "cancellation_cause": "ATC restriction",
+          "cancellation_notice_hours": 4,
+          "scheduled_departure": null,
+          "travel_date": "2026-07-20",
+          "scheduled_departure_dt": null,
+          "actual_departure_dt": null
+        }
+      },
+      {
+        "agent": "Policy/FAQ",
+        "tool": "search_policy",
+        "args": {
+          "booking_id": "BK4762"
+        },
+        "result": {
+          "policy_id": "POL-CANCEL-SELFBOOK-REIMB",
+          "source": "IndiWings Conditions of Carriage, Clause 11.2",
+          "text": "Where IndiWings is unable to provide the hotel accommodation facility referenced in Clause 9.3 due to a technical failure of its booking channels, and the passenger arranges equivalent accommodation independently, IndiWings will reimburse reasonable, receipted accommodation expenses up to INR 6,000 per night, subject to review by the Nodal Officer within 7 business days of claim submission.",
+          "applies_when": "(cancellation_or_delay = true) AND self_booked_accommodation = true AND proof_of_payment_provided = required"
+        }
+      },
+      {
+        "agent": "Escalation",
+        "tool": "draft_handoff_summary",
+        "args": {},
+        "result": {
+          "summary": "Customer Rohit Bhatia (CUST-10567) experienced a flight cancellation (BK4762, BLR-GOI on 2026-07-20, I7-556) due to an ATC restriction. The app's voucher option failed, leading him to book his own hotel, and he is now requesting reimbursement. The return flight (BK4763, GOI-BLR on 2026-07-23, I7-559) remains confirmed.\n\nPolicy (POL-CANCEL-SELFBOOK-REIMB) covers self-arranged hotel expenses up to INR 6,000 with proof, pending review. Customer also states no callback was received as promised. \n\nThis requires a human since reimbursement proof review and callback failure investigation exceed automated handling."
+        }
+      },
+      {
+        "agent": "Output Guardrail",
+        "tool": "check_reply",
+        "args": {},
+        "result": {
+          "claims_verdict": "PASS",
+          "claims_reason": "The reply accurately reflects the policy details and facts provided, without asserting unbacked claims.",
+          "pii_verdict": "PASS",
+          "pii_leaked": [],
+          "blocked": false
+        }
+      }
+    ],
+    "escalation_summary": "Customer Rohit Bhatia (CUST-10567) experienced a flight cancellation (BK4762, BLR-GOI on 2026-07-20, I7-556) due to an ATC restriction. The app's voucher option failed, leading him to book his own hotel, and he is now requesting reimbursement. The return flight (BK4763, GOI-BLR on 2026-07-23, I7-559) remains confirmed.\n\nPolicy (POL-CANCEL-SELFBOOK-REIMB) covers self-arranged hotel expenses up to INR 6,000 with proof, pending review. Customer also states no callback was received as promised. \n\nThis requires a human since reimbursement proof review and callback failure investigation exceed automated handling.",
+    "clarification_question": null,
+    "input_guardrail": {
+      "verdict": "PASS",
+      "reason": "Customer is seeking support for a flight cancellation and reimbursement",
+      "pii_found": []
+    },
+    "output_guardrail": {
+      "claims_verdict": "PASS",
+      "claims_reason": "The reply accurately reflects the policy details and facts provided, without asserting unbacked claims.",
+      "pii_verdict": "PASS",
+      "pii_leaked": [],
+      "blocked": false
+    }
+  }
+}

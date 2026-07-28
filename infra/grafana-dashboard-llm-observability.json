@@ -1,0 +1,162 @@
+{
+  "title": "ps-travel-chatbot — LLM Observability",
+  "uid": "ps-travel-chatbot-llm",
+  "timezone": "browser",
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "DS_PROMETHEUS",
+        "type": "datasource",
+        "query": "prometheus",
+        "current": {},
+        "hide": 0
+      }
+    ]
+  },
+  "panels": [
+    { "type": "row", "title": "Overview", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 0 }, "id": 100 },
+
+    {
+      "type": "stat", "title": "Total LLM calls", "id": 1,
+      "gridPos": { "h": 4, "w": 6, "x": 0, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum(llm_calls_total)", "legendFormat": "calls" }],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
+    },
+    {
+      "type": "stat", "title": "Total tokens", "id": 2,
+      "gridPos": { "h": 4, "w": 6, "x": 6, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum(llm_prompt_tokens_total) + sum(llm_completion_tokens_total)", "legendFormat": "tokens" }],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
+    },
+    {
+      "type": "stat", "title": "Reference cost (USD)", "id": 3,
+      "gridPos": { "h": 4, "w": 6, "x": 12, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum(llm_cost_usd_total)", "legendFormat": "cost" }],
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 4 }, "overrides": [] }
+    },
+    {
+      "type": "stat", "title": "Turns resolved (%)", "id": 4,
+      "gridPos": { "h": 4, "w": 6, "x": 18, "y": 1 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "100 * sum(llm_eval_resolved_total{resolved=\"True\"}) / sum(llm_eval_resolved_total)", "legendFormat": "resolved" }],
+      "fieldConfig": { "defaults": { "unit": "percent", "decimals": 0 }, "overrides": [] }
+    },
+
+    { "type": "row", "title": "Token usage & cost", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 5 }, "id": 101 },
+
+    {
+      "type": "timeseries", "title": "LLM calls by agent", "id": 10,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum by (agent) (rate(llm_calls_total[5m]))", "legendFormat": "{{agent}}" }],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries", "title": "Cost rate by model (USD/s, reference pricing)", "id": 11,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 6 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum by (model) (rate(llm_cost_usd_total[5m]))", "legendFormat": "{{model}}" }],
+      "fieldConfig": { "defaults": { "unit": "currencyUSD", "decimals": 6 }, "overrides": [] }
+    },
+    {
+      "type": "bargauge", "title": "Tokens by agent · step (prompt vs completion)", "id": 12,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [
+        { "expr": "sum by (agent, step) (llm_prompt_tokens_total)", "legendFormat": "{{agent}} · {{step}} (prompt)" },
+        { "expr": "sum by (agent, step) (llm_completion_tokens_total)", "legendFormat": "{{agent}} · {{step}} (completion)" }
+      ],
+      "fieldConfig": { "defaults": { "unit": "short" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries", "title": "p95 latency by agent · step", "id": 13,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 14 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{
+        "expr": "histogram_quantile(0.95, sum by (le, agent, step) (rate(llm_call_latency_seconds_bucket[5m])))",
+        "legendFormat": "{{agent}} · {{step}}"
+      }],
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] }
+    },
+
+    { "type": "row", "title": "Quality — LLM-as-judge evaluation", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 22 }, "id": 102 },
+
+    {
+      "type": "gauge", "title": "Avg groundedness (1-5)", "id": 20,
+      "gridPos": { "h": 6, "w": 6, "x": 0, "y": 23 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum(llm_eval_score_sum{axis=\"groundedness\"}) / sum(llm_eval_score_count{axis=\"groundedness\"})" }],
+      "fieldConfig": { "defaults": { "min": 1, "max": 5, "unit": "none",
+        "thresholds": { "steps": [
+          { "color": "red", "value": null }, { "color": "orange", "value": 3 }, { "color": "green", "value": 4 }
+        ] } }, "overrides": [] }
+    },
+    {
+      "type": "gauge", "title": "Avg relevance (1-5)", "id": 21,
+      "gridPos": { "h": 6, "w": 6, "x": 6, "y": 23 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum(llm_eval_score_sum{axis=\"relevance\"}) / sum(llm_eval_score_count{axis=\"relevance\"})" }],
+      "fieldConfig": { "defaults": { "min": 1, "max": 5, "unit": "none",
+        "thresholds": { "steps": [
+          { "color": "red", "value": null }, { "color": "orange", "value": 3 }, { "color": "green", "value": 4 }
+        ] } }, "overrides": [] }
+    },
+    {
+      "type": "gauge", "title": "Avg tone (1-5)", "id": 22,
+      "gridPos": { "h": 6, "w": 6, "x": 12, "y": 23 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum(llm_eval_score_sum{axis=\"tone\"}) / sum(llm_eval_score_count{axis=\"tone\"})" }],
+      "fieldConfig": { "defaults": { "min": 1, "max": 5, "unit": "none",
+        "thresholds": { "steps": [
+          { "color": "red", "value": null }, { "color": "orange", "value": 3 }, { "color": "green", "value": 4 }
+        ] } }, "overrides": [] }
+    },
+    {
+      "type": "piechart", "title": "Resolved vs. unresolved turns", "id": 23,
+      "gridPos": { "h": 6, "w": 6, "x": 18, "y": 23 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum by (resolved) (llm_eval_resolved_total)", "legendFormat": "{{resolved}}" }]
+    },
+
+    { "type": "row", "title": "Guardrails", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 29 }, "id": 103 },
+
+    {
+      "type": "timeseries", "title": "Guardrail verdicts over time", "id": 30,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 30 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum by (guardrail, verdict) (rate(guardrail_verdict_total[5m]))", "legendFormat": "{{guardrail}} · {{verdict}}" }],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "type": "table", "title": "Guardrail verdict totals", "id": 31,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 30 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum by (guardrail, verdict) (guardrail_verdict_total)", "format": "table", "instant": true }]
+    },
+
+    { "type": "row", "title": "App health (HTTP)", "gridPos": { "h": 1, "w": 24, "x": 0, "y": 38 }, "id": 104 },
+
+    {
+      "type": "timeseries", "title": "HTTP request rate by endpoint", "id": 40,
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 39 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{ "expr": "sum by (handler) (rate(http_requests_total[5m]))", "legendFormat": "{{handler}}" }],
+      "fieldConfig": { "defaults": { "unit": "reqps" }, "overrides": [] }
+    },
+    {
+      "type": "timeseries", "title": "HTTP p95 latency by endpoint", "id": 41,
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 39 },
+      "datasource": { "type": "prometheus", "uid": "${DS_PROMETHEUS}" },
+      "targets": [{
+        "expr": "histogram_quantile(0.95, sum by (le, handler) (rate(http_request_duration_seconds_bucket[5m])))",
+        "legendFormat": "{{handler}}"
+      }],
+      "fieldConfig": { "defaults": { "unit": "s" }, "overrides": [] }
+    }
+  ]
+}

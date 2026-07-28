@@ -1,0 +1,16 @@
+# Local Kubernetes cluster for the observability stack (Prometheus + Grafana).
+# The app itself keeps running on the host (uvicorn) / docker-compose (Neo4j)
+# as usual — this cluster only hosts the monitoring stack, which scrapes the
+# backend's /metrics endpoint on the host via host.docker.internal.
+kind: Cluster
+apiVersion: kind.x-k8s.io/v1alpha4
+name: observability
+nodes:
+  - role: control-plane
+    extraPortMappings:
+      - containerPort: 30300   # Grafana NodePort
+        hostPort: 3000
+        protocol: TCP
+      - containerPort: 30090   # Prometheus NodePort
+        hostPort: 9090
+        protocol: TCP

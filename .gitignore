@@ -1,0 +1,11 @@
+.env
+.venv/
+__pycache__/
+node_modules/
+data/chroma/
+data/neo4j/
+*.db
+dist/
+build/
+frontend/dist/
+*.egg-info/

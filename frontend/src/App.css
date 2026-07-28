@@ -1,0 +1,494 @@
+/* ---------- Login ---------- */
+.login-screen {
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+}
+
+.login-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  max-width: 480px;
+  width: 100%;
+  box-shadow: 0 10px 30px -10px rgba(15, 23, 42, 0.15);
+}
+
+.login-subtitle {
+  color: #64748b;
+  margin: 8px 0 24px;
+  font-size: 14px;
+}
+
+.login-error {
+  color: #dc2626;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.user-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.user-card {
+  text-align: left;
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 10px;
+  padding: 12px 16px;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.user-card:hover {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+
+.user-name {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.user-meta {
+  font-size: 13px;
+  color: #64748b;
+}
+
+/* ---------- Chat shell ---------- */
+.chat-screen {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 24px;
+  border-bottom: 1px solid var(--border);
+  background: #fff;
+}
+
+.header-meta {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.session-cost-chip {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #0f766e;
+  background: #f0fdfa;
+  border: 1px solid #99f6e4;
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.logout-btn {
+  border: 1px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  padding: 6px 14px;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.logout-btn:hover {
+  border-color: #94a3b8;
+}
+
+.chat-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+}
+
+/* ---------- Left: chat column ---------- */
+.chat-column {
+  flex: 1.2;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+}
+
+.messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.empty-state {
+  color: #94a3b8;
+  font-size: 14px;
+  padding: 12px;
+  text-align: center;
+}
+
+.bubble {
+  max-width: 70%;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+.bubble-user {
+  align-self: flex-end;
+  background: var(--accent);
+  color: #fff;
+  border-bottom-right-radius: 4px;
+}
+
+.bubble-assistant {
+  align-self: flex-start;
+  background: #f1f5f9;
+  color: var(--text-h);
+  border-bottom-left-radius: 4px;
+}
+
+.bubble.typing {
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.composer {
+  display: flex;
+  gap: 8px;
+  padding: 14px 24px;
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.composer input {
+  flex: 1;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font: inherit;
+}
+
+.composer input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.composer button {
+  border: none;
+  background: var(--accent);
+  color: #fff;
+  border-radius: 10px;
+  padding: 10px 20px;
+  font-weight: 600;
+}
+
+.composer button:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.chat-error {
+  padding: 8px 24px;
+  color: #dc2626;
+  font-size: 13px;
+}
+
+/* ---------- Right: trace/visualization column ---------- */
+.trace-column {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  background: #fafbfc;
+}
+
+.trace-column h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.trace-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.trace-entry {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  animation: trace-in 0.35s ease both;
+}
+
+@keyframes trace-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.trace-entry-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.agent-badge {
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.trace-tool {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #64748b;
+}
+
+.trace-result {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #475569;
+  background: #f8fafc;
+  border-radius: 6px;
+  padding: 8px;
+  margin: 0;
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.verdict-banner {
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 13px;
+  margin-bottom: 10px;
+}
+
+.verdict-pass {
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.verdict-flag {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.verdict-reason {
+  font-weight: 400;
+  margin-top: 2px;
+  opacity: 0.85;
+}
+
+.escalation-card {
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 10px;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #92400e;
+}
+
+.escalation-card p {
+  margin: 6px 0 0;
+  white-space: pre-wrap;
+}
+
+/* ---------- Tabs (Trace / Cost / Evaluation) ---------- */
+.tab-bar {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  margin: 4px 0 14px;
+}
+
+.tab-btn {
+  border: none;
+  background: none;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #64748b;
+  border-bottom: 2px solid transparent;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tab-btn:hover {
+  color: var(--text-h);
+}
+
+.tab-active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.tab-badge {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #0f766e;
+  background: #f0fdfa;
+  border-radius: 999px;
+  padding: 1px 6px;
+}
+
+/* ---------- Cost / observability table ---------- */
+.cost-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.cost-table th {
+  text-align: left;
+  background: #f8fafc;
+  color: #64748b;
+  font-weight: 600;
+  font-size: 11px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cost-table td {
+  padding: 7px 10px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.cost-table tfoot td {
+  border-top: 2px solid var(--border);
+  border-bottom: none;
+  background: #f8fafc;
+}
+
+.cost-agent {
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.cost-step {
+  color: #94a3b8;
+  font-size: 11px;
+}
+
+.cost-model {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #475569;
+}
+
+.cost-note {
+  color: #94a3b8;
+  font-size: 11.5px;
+  margin: 10px 2px 0;
+  line-height: 1.5;
+}
+
+/* ---------- Evaluation card ---------- */
+.eval-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.score-label {
+  width: 92px;
+  font-size: 12.5px;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.score-track {
+  flex: 1;
+  height: 8px;
+  background: #f1f5f9;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.score-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.3s ease;
+}
+
+.score-value {
+  width: 32px;
+  font-size: 12px;
+  color: var(--text-h);
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.eval-resolved {
+  font-size: 12.5px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 6px 0 8px;
+}
+
+.eval-yes {
+  background: #f0fdf4;
+  color: #166534;
+}
+
+.eval-no {
+  background: #fef2f2;
+  color: #991b1b;
+}
+
+.eval-rationale {
+  font-size: 12.5px;
+  color: #475569;
+  margin: 0 0 8px;
+}
+
+.eval-judge {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: #94a3b8;
+}
